@@ -1,0 +1,32 @@
+qwen4-nvfp4
+Copyright (c) 2026 clothespin and contributors
+
+This repository packages a conversion pipeline for NVFP4 (NVIDIA ModelOpt) checkpoints of
+Qwen4-35B-A3B. It contains code from the projects below, each under its own license.
+
+Strata (MIT)
+  https://github.com/Niko1221/Strata
+  Copyright (c) 2026 Niko1221 and the Strata contributors.
+  The conversion tools (tools/qwen4_nvfp4_convert.py, tools/nvfp4_convert.py, tools/nvfp4_verify.py,
+  tools/nvfp4_verify_gguf.py, tools/ple_fp8_pack.py, tools/dflash2_pack.py), the GGUF reader/writer and
+  quantizers (tools/strata_gguf.py, tools/strata_gguf_core.py, tools/strata_quants.py,
+  tools/strata_quant_tables.py) and the run configs (examples/strata-configs/) come from Strata; the
+  LICENSE file is Strata's MIT license. Changes made here (the standalone _paths.py, and reading the
+  layer/expert/shard geometry from the files instead of Qwen3.8-Flash-Next's constants in
+  tools/nvfp4_verify_gguf.py) are part of this repository.
+
+llama.cpp / ggml (MIT)
+  https://github.com/ggml-org/llama.cpp
+  Copyright (c) 2023-2026 The ggml authors.
+  third_party/strata-gguf-py/ is llama.cpp's gguf-py package and Hugging Face converter, frozen at the
+  commit named in its UPSTREAM.md (pin: 3cf03257f219afbe7334045ff7c6a06ac68c627d), byte-identical to
+  upstream. Its LICENSE and converter/LICENSE are ggml's.
+
+Model weights (Apache-2.0) — not in this repository
+  Qwen4-35B-A3B, the Qwen team (Alibaba Group): https://huggingface.co/Qwen/Qwen4-35B-A3B
+  RadixArk/Qwen4-35B-A3B-NVFP4, RadixArk (NVFP4 quantization, FP8 PLE table):
+    https://huggingface.co/RadixArk/Qwen4-35B-A3B-NVFP4
+  RadixArk/Qwen4-35B-A3B-Dflash2, RadixArk (DFlash2 draft model):
+    https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2
+  All Apache-2.0. The converted GGUFs, the FP8 PLE table and the DFlash2 pack produced by these tools
+  carry the sources' Apache-2.0 license.

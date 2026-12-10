@@ -1,0 +1,60 @@
+{
+  "exe": "component:strata-q4-lite/strata",
+  "args": [
+    "--pack",
+    "<DIR>/pack",
+    "--native",
+    "<DIR>/Qwen4-35B-A3B-NVFP4-Strata.gguf",
+    "--native-dense-gguf",
+    "<DIR>/Qwen4-35B-A3B-NVFP4-Strata.gguf",
+    "--ple-gguf",
+    "<DIR>/Qwen4-35B-A3B-PLE-FP8.gguf",
+    "--expert-profile",
+    "<DIR>/expert-profile-40x256.bin",
+    "--expert-cache",
+    "auto",
+    "--prefill",
+    "4096",
+    "--vram-reserve-mib",
+    "1024",
+    "--kv",
+    "int8",
+    "--vision",
+    "--max-context",
+    "1048576",
+    "--kv-resident",
+    "32768",
+    "--spec",
+    "2"
+  ],
+  "tokenizer": "<DIR>/pack/tokenizer",
+  "model_name": "qwen4-35b-a3b-nvfp4",
+  "arch": "qwen4exp_q4_lite",
+  "port": 8080,
+  "drafting": "dflash2",
+  "draft_model": "<DIR>/drafters/qwen4-35b-a3b-dflash2.q8.pack",
+  "dflash2": {
+    "pack": "<DIR>/drafters/qwen4-35b-a3b-dflash2.q8.pack",
+    "family": "qwen4",
+    "tap": "block-input"
+  },
+  "env": {
+    "STRATA_DF2_HEAD": "native"
+  },
+  "effort": "high",
+  "thinking": "on",
+  "vision": {
+    "exe": "component:strata-q4-lite/strata-vision",
+    "mmproj": "<DIR>/mmproj-Qwen4-35B-A3B-BF16.gguf",
+    "model": "<DIR>/Qwen4-35B-A3B-NVFP4-Strata.gguf",
+    "gpu": false,
+    "max_tokens": 300,
+    "threads": 16
+  },
+  "user_args": [
+    "--spec",
+    "8",
+    "--draft-conf",
+    "0.5"
+  ]
+}
